@@ -1,77 +1,37 @@
 # Animal Adoption Management System
 
-A JavaFX desktop application for managing animals, adopters, adoption applications, and animal matching using an Oracle database.
+This version adds the missing desktop CRUD and approval-review features while preserving the existing Oracle schema, credentials, and JDBC driver.
 
-## Features
+## Implemented
 
-### Animal Management
+- **Animals:** Add, edit, delete, refresh, and list animals. The form validates required fields, age, care hours, enums, status, rescue date, and animal-specific flags.
+- **Adopters:** Add, edit, delete, refresh, and list adopters. The form supports `ANY` preferences, validates hours from 0–24, and reports duplicate-email errors from Oracle.
+- **Adoption applications:** Double-click an application or select it and choose **Review / Update Selected**. The review form updates status, compatibility score (0–100), and remarks in Oracle.
+- The compiled `bin/` directory has been rebuilt from `src/` using Java 21, JavaFX, and the bundled `lib/ojdbc11.jar`.
 
-- View all animals
-- Add new animals
-- Edit animal details
-- Delete animals
-- Track animal type, breed, age, size, temperament, activity level, and status
-- Track daily care hours
-- Track whether an animal is good with children, house trained, or indoor only
+## Database
 
-### Adopter Management
+The existing connection remains in `src/adoption/util/DatabaseConnection.java`:
 
-- View all adopters
-- Add new adopters
-- Edit adopter details
-- Delete adopters
-- Store adopter contact information
-- Store preferred animal type and size
-- Store preferred activity level and living environment
-- Track available care hours, adoption experience, and children
-- Support `ANY` preference for animal type and size
-- Prevent duplicate adopter email addresses
+- URL: `jdbc:oracle:thin:@//localhost:1521/XEPDB1`
+- User: `animal_adoption`
+- Password: `animal123`
 
-### Adoption Application Management
+Run `Database.sql` in the configured Oracle schema if the tables do not already exist.
 
-- View adoption applications
-- Review adoption applications
-- Update application status
-- Update compatibility score
-- Add or edit application remarks
-- Supported statuses:
-  - `SUBMITTED`
-  - `UNDER_REVIEW`
-  - `APPROVED`
-  - `REJECTED`
+## Run on Linux
 
-### Animal Matching
+Install Java 21 and JavaFX, then run:
 
-- Find compatible animals for adopters based on their preferences and care requirements.
+```bash
+chmod +x run.sh
+./run.sh
+```
 
-## Technologies Used
+If JavaFX is installed somewhere else, set `JAVAFX_PATH` to the directory containing the JavaFX jars:
 
-- Java 21
-- JavaFX
-- Oracle Database
-- JDBC
-- Oracle JDBC Driver
-- Visual Studio Code
-- GitHub
+```bash
+JAVAFX_PATH=/path/to/javafx-sdk/lib ./run.sh
+```
 
-## Project Structure
-
-```text
-AnimalAdoptionSystem/
-├── src/
-│   ├── Main.java
-│   └── adoption/
-│       ├── dao/
-│       ├── exception/
-│       ├── model/
-│       ├── service/
-│       ├── ui/
-│       └── util/
-├── lib/
-│   └── ojdbc11.jar
-├── bin/
-├── Database.sql
-├── run.bat
-├── run.sh
-├── README.md
-└── .gitignore
+For VS Code, open this folder as a Java project. The Oracle driver is included in `lib/ojdbc11.jar`; configure the JavaFX SDK path in `.vscode/settings.json` if it differs from the original Windows path.
